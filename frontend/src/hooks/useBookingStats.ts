@@ -8,7 +8,8 @@ export function useBookingStats() {
     pending: bookingStore.list.filter(item => item.status === BookingStatus.PENDING).length,
     confirmed: bookingStore.list.filter(item => item.status === BookingStatus.CONFIRMED).length,
     completed: bookingStore.list.filter(item => item.status === BookingStatus.COMPLETED).length,
-    cancelled: bookingStore.list.filter(item => item.status === BookingStatus.CANCELLED).length
+    cancelled: bookingStore.list.filter(item => item.status === BookingStatus.CANCELLED).length,
+    waitlisted: bookingStore.list.filter(item => item.status === BookingStatus.WAITLISTED).length
   }))
   return { stats }
 }

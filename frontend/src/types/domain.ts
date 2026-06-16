@@ -26,6 +26,8 @@ export interface Course {
   createdAt?: string
   coach?: Pick<User, 'id' | 'nickname' | 'avatar' | 'role'>
   reason?: string
+  waitlistCount?: number
+  bookingCount?: number
 }
 
 export interface Booking {
@@ -35,7 +37,29 @@ export interface Booking {
   scheduleTime: string
   status: BookingStatusValue
   note?: string | null
+  waitlistPosition?: number | null
   course?: Course
+}
+
+export interface WaitlistItem {
+  id: number
+  userId: number
+  courseId: number
+  scheduleTime: string
+  position: number
+  createdAt: string
+  course?: Course
+}
+
+export interface CourseWaitlistInfo {
+  courseId: number
+  scheduleTime: string
+  currentBookings: number
+  maxCapacity: number
+  waitlistCount: number
+  myPosition?: number
+  isFull: boolean
+  canJoinWaitlist: boolean
 }
 
 export interface BodyMetric {

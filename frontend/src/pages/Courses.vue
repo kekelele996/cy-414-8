@@ -37,9 +37,11 @@ const courseStore = useCourseStore()
 const bookingStore = useBookingStore()
 const userStore = useUserStore()
 
-async function bookCourse(course: Course, scheduleTime: string) {
-  await bookingStore.create(course.id, scheduleTime)
-  ElMessage.success(`预约已提交：${course.title}`)
+async function bookCourse(course: Course, scheduleTime: string, joinWaitlist?: boolean) {
+  await bookingStore.create(course.id, scheduleTime, undefined, joinWaitlist)
+  if (!joinWaitlist) {
+    ElMessage.success(`预约已提交：${course.title}`)
+  }
 }
 
 onMounted(async () => {

@@ -35,11 +35,24 @@ CREATE TABLE IF NOT EXISTS bookings (
   user_id INT NOT NULL,
   course_id INT NOT NULL,
   schedule_time DATETIME NOT NULL,
-  status ENUM('pending', 'confirmed', 'completed', 'cancelled') NOT NULL DEFAULT 'pending',
+  status ENUM('pending', 'confirmed', 'completed', 'cancelled', 'waitlisted') NOT NULL DEFAULT 'pending',
   note VARCHAR(500),
+  waitlist_position INT,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT fk_bookings_user FOREIGN KEY (user_id) REFERENCES users(id),
   CONSTRAINT fk_bookings_course FOREIGN KEY (course_id) REFERENCES courses(id)
+);
+
+CREATE TABLE IF NOT EXISTS waitlists (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  course_id INT NOT NULL,
+  schedule_time DATETIME NOT NULL,
+  position INT NOT NULL DEFAULT 1,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_waitlists_user FOREIGN KEY (user_id) REFERENCES users(id),
+  CONSTRAINT fk_waitlists_course FOREIGN KEY (course_id) REFERENCES courses(id),
+  INDEX idx_waitlist_course_time (course_id, schedule_time)
 );
 
 CREATE TABLE IF NOT EXISTS body_metrics (

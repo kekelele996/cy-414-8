@@ -18,6 +18,7 @@ enum BookingStatus {
   confirmed
   completed
   cancelled
+  waitlisted
 }
 
 enum CourseStatus {
@@ -63,19 +64,36 @@ model Course {
 }
 
 model Booking {
-  id           Int           @id @default(autoincrement())
-  userId       Int           @map("user_id")
-  courseId     Int           @map("course_id")
-  scheduleTime DateTime      @map("schedule_time")
-  status       BookingStatus @default(pending)
-  note         String?       @db.VarChar(500)
-  createdAt    DateTime      @default(now()) @map("created_at")
-  user         User          @relation(fields: [userId], references: [id])
-  course       Course        @relation(fields: [courseId], references: [id])
+  id               Int           @id @default(autoincrement())
+  userId           Int           @map("user_id")
+  courseId         Int           @map("course_id")
+  scheduleTime     DateTime      @map("schedule_time")
+  status           BookingStatus @default(pending)
+  note             String?       @db.VarChar(500)
+  waitlistPosition Int?          @map("waitlist_position")
+  createdAt        DateTime      @default(now()) @map("created_at")
+  user             User          @relation(fields: [userId], references: [id])
+  course           Course        @relation(fields: [courseId], references: [id])
 
   @@index([userId])
   @@index([courseId])
   @@map("bookings")
+}
+
+model Waitlist {
+  id           Int      @id @default(autoincrement())
+  userId       Int      @map("user_id")
+  courseId     Int      @map("course_id")
+  scheduleTime DateTime @map("schedule_time")
+  position     Int      @default(1)
+  createdAt    DateTime @default(now()) @map("created_at")
+  user         User     @relation(fields: [userId], references: [id])
+  course       Course   @relation(fields: [courseId], references: [id])
+
+  @@index([userId])
+  @@index([courseId])
+  @@index([courseId, scheduleTime])
+  @@map("waitlists")
 }
 
 model BodyMetric {

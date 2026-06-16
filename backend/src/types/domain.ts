@@ -24,6 +24,8 @@ export interface CourseDto {
   schedule: string[]
   status: string
   coach?: UserDto
+  waitlistCount?: number
+  bookingCount?: number
 }
 
 export interface BookingDto {
@@ -33,6 +35,29 @@ export interface BookingDto {
   scheduleTime: string
   status: BookingStatusValue
   note?: string | null
+  waitlistPosition?: number | null
   course?: CourseDto
+}
+
+export interface WaitlistDto {
+  id: number
+  userId: number
+  courseId: number
+  scheduleTime: string
+  position: number
+  createdAt: string
+  course?: CourseDto
+  user?: UserDto
+}
+
+export interface CourseWaitlistInfo {
+  courseId: number
+  scheduleTime: string
+  currentBookings: number
+  maxCapacity: number
+  waitlistCount: number
+  myPosition?: number
+  isFull: boolean
+  canJoinWaitlist: boolean
 }
 
